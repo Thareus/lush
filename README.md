@@ -2,17 +2,18 @@
 
 This project implements a task management API with FastAPI and GraphQL/Strawberry, supported by an SQLite database.
 
-## Technology
-- FastAPI for the ASGI application and health endpoint.
+## Technologies
+- FastAPI for the ASGI application.
 - Strawberry GraphQL for schema definition and routing.
-- SQLAlchemy ORM backed by SQLite (file-based in production, in-memory for tests).
+- SQLAlchemy ORM backed by SQLite
+  - file-based in production, in-memory for tests
 - Pytest with FastAPI's TestClient for integration-style test coverage.
 
 ## Project Layout
-- `test_app.py` - Pytest test suite with in-memory database
-- `lush.db` - SQLite database file
-- `requirements.txt` - Project dependencies
-- `README.md` - Project documentation
+- `test_app.py` - Pytest test suite
+- `lush.db`
+- `requirements.txt`
+- `README.md`
 - `app/` - Main application package
   - `main.py` - FastAPI application setup with CORS and GraphQL router
   - `database.py` - Database configuration and session management
@@ -39,6 +40,7 @@ This project implements a task management API with FastAPI and GraphQL/Strawberr
 3. **Initialise the database (first run only)**  
    The SQLite database (`lush.db`) is created automatically on first access; no manual migrations are required.
 4. **Run the app**
+from the project root directory run:
    ```bash
    uvicorn app.main:app --reload
    ```
@@ -46,8 +48,8 @@ This project implements a task management API with FastAPI and GraphQL/Strawberr
 After these steps, the API is now available at `http://127.0.0.1:8000` and the graphql explorer is available at `http://127.0.0.1:8000/graphql`.
 
 ## GraphQL Reference
-### HTTP Health Check
-- `GET /health` → `{"status": "healthy"}` for readiness probes and uptime checks.
+
+There is a health check endpoint available at `GET /health` → `{"status": "healthy"}`
 
 ### GraphQL Endpoint
 Endpoint: `POST /graphql`
@@ -75,16 +77,16 @@ Endpoint: `POST /graphql`
 ```graphql
 # Create a task
 mutation {
-  addTask(title: "Book recall meeting") {
+  addTask(title: "Lush Interview") {
     id
     title
     completed
   }
 }
 
-# List active tasks containing "Book"
+# List active tasks containing "Lush"
 query {
-  tasks(search: "Book") {
+  tasks(search: "Lush") {
     id
     title
     completed
@@ -104,8 +106,8 @@ Tests spin up a SQLite database in-memory, and exercise the GraphQL layer throug
 ## Bonus points
 
 ### How would you handle more complex error scenarios?
-GraphQL has a convention for structuring error responses, including the fields 'message', 'locations', and 'path', and sometimes these are combined with the 'extensions' field at top-level, which can be defined to provide contextual information. To manage the complexity of these error messages, domain-specific error types can be defined and unionised with the success payloads within Strawberry. These unionised types form the return types for each endpoint. This allows error types to be reused, contributing to a more readable, maintainable and scalable codebase.
+GraphQL has a convention for structuring error responses, including the fields 'message', 'locations', and 'path', and sometimes these are combined with the 'extensions' field at top-level, which can be defined to provide contextual information. This has not been implemented, which would be the first step towards having useful error messages. Then, to manage the complexity of these error messages as different scenarios accrue, domain-specific error types can be defined within Strawberry, and unionised with the success payloads. These unionised types form the return types for each endpoint. Error types can be reused, contributing to a more readable, maintainable and scalable codebase, and clients are able to retrieve more specific information about the error using __typename, which may help with error handling.
 
 ### Additional Queries and Mutations
-- Add a rename task endpoint.
+- Add a rename task mutation endpoint.
 - Add an endpoint to retrieve a list of only uncompleted tasks, showing the name and date_created.

@@ -229,7 +229,6 @@ class TestTaskAPI:
     def test_toggle_task(self, client):
         """Test toggling a task's completed status"""
         # Create a task
-        create_response = create_test_task(client, "Task to Toggle")
         task_id = create_test_task(client, "Task to Toggle").json()["data"]["addTask"]["id"]
         
         # Toggle the task
@@ -249,7 +248,7 @@ class TestTaskAPI:
         toggle_data = toggle_response.json()
         assert toggle_data["data"]["toggleTask"]["completed"] is True
         
-        # Toggle it back
+        # Toggle again
         toggle_response = client.post(
             "/graphql",
             json={"query": toggle_query, "variables": {"id": int(task_id)}}
